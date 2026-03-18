@@ -1,26 +1,29 @@
 # UniFi CLI
 
-A command-line interface for managing UniFi Network devices.
-
-## Status
-
-**Work in Progress** - This project is currently under active development.
-
-## Features (Planned)
-
-- List and manage devices (APs, gateways, switches)
-- View and control network clients
-- Manage multiple sites
-- Secure credential storage via keyring
+A terminal-first CLI for managing UniFi Network controllers.
 
 ## Installation
 
 ```bash
-uv sync --all-extras
+pip install unifi-cli
 ```
 
-## Usage
+## Quick Start
 
 ```bash
-unifi --help
+unifi config set-key
+unifi config set-host unifi.local
+unifi devices list
+```
+
+## Example Output
+
+```text
+               Devices in default
++----------------+------------------+-------------------+-------------+-------+---------+
+| Name           | Type             | MAC               | IP          | State | Version |
++----------------+------------------+-------------------+-------------+-------+---------+
+| Core Switch    | usw-lite-8-poe   | 00:11:22:33:44:55 | 192.168.1.2 | 1     | 7.0.104 |
+| Office AP      | u6-pro           | 66:77:88:99:AA:BB | 192.168.1.3 | 1     | 7.0.104 |
++----------------+------------------+-------------------+-------------+-------+---------+
 ```
