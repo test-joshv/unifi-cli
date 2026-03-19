@@ -1,0 +1,66 @@
+---
+title: "unifi-cli"
+description: "A terminal-first CLI for managing UniFi Network controllers"
+---
+
+# unifi-cli
+
+A terminal-first CLI for managing UniFi Network controllers. Built for network engineers who live in the terminal.
+
+## Features
+
+- **Devices** — list, inspect, and restart access points, switches, and gateways
+- **Clients** — list active clients, filter by SSID, find by IP/MAC/hostname
+- **Sites** — list all sites on your controller
+- **Networks** — list configured networks per site
+- **Flexible output** — table (default), JSON, or YAML for piping/scripting
+- **Secure auth** — API key stored in system keyring (never in a file)
+- **Modern UniFi OS API** — uses `X-API-KEY` header, not legacy session auth
+
+## Quick Install
+
+```bash
+pip install unifi-cli
+```
+
+Or with [`uv`](https://astral.sh/uv):
+
+```bash
+uv tool install unifi-cli
+```
+
+## Quick Start
+
+Once installed, point the CLI at your controller and store your API key:
+
+```bash
+# Point at your controller
+unifi config set-host 192.168.1.1
+
+# Store your API key securely (prompts for input)
+unifi config set-key
+
+# List all devices
+unifi devices list
+
+# List connected clients
+unifi clients list
+```
+
+## Example Output
+
+```
+                  Devices — default
+┏━━━━━━━━━━━━━━━━┳━━━━━━━━━━━━━━━━━━┳━━━━━━━━━━━━━━━━━━━┳━━━━━━━━━━━━━┳━━━━━━━┳━━━━━━━━━┓
+┃ Name           ┃ Type             ┃ MAC               ┃ IP          ┃ State ┃ Version ┃
+┡━━━━━━━━━━━━━━━━╇━━━━━━━━━━━━━━━━━━╇━━━━━━━━━━━━━━━━━━━╇━━━━━━━━━━━━━╇━━━━━━━╇━━━━━━━━━┩
+│ Core Switch    │ usw-lite-8-poe   │ 00:11:22:33:44:55 │ 10.0.0.2    │ 1     │ 7.0.104 │
+│ Office AP      │ u6-pro           │ 66:77:88:99:AA:BB │ 10.0.0.3    │ 1     │ 7.0.104 │
+└────────────────┴──────────────────┴───────────────────┴─────────────┴───────┴─────────┘
+```
+
+## Next Steps
+
+- [Installation](./getting-started/installation.md) — detailed installation instructions and requirements
+- [Authentication](./getting-started/authentication.md) — how to get and configure your API key
+- [Commands Reference](./commands/devices.md) — full command documentation
